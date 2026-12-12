@@ -4,6 +4,7 @@
 --     którym będziesz się logować do panelu).
 --  2) Wklej cały plik do: Supabase → SQL Editor → New query → Run.
 --  Skrypt można uruchomić ponownie bez szkody.
+--  <!-- test -->
 -- =====================================================================
 
 -- ---------- Kto jest administratorem (tylko to konto może zmieniać stronę) ----------
