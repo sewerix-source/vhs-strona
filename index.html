@@ -157,6 +157,38 @@ select{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border
 .nc.ft{grid-column:1/-1;flex-direction:row}.nc.ft .ph{width:46%;aspect-ratio:auto;min-height:280px;flex:none;object-fit:cover}.nc.ft .nb{justify-content:center;padding:26px}.nc.ft h3{font-size:1.55rem}
 @media(max-width:720px){.nc.ft{flex-direction:column}.nc.ft .ph{width:100%;aspect-ratio:16/9;min-height:0}.nc.ft h3{font-size:1.25rem}}
 .morenews{text-align:center;margin-top:16px}
+
+nav{display:flex;align-items:center}
+nav a:nth-child(1){order:10}nav a:nth-child(2){order:20}nav a:nth-child(3){order:30}nav a:nth-child(4){order:40}nav a:nth-child(5){order:50}nav a:nth-child(6){order:60}nav a.nr{order:25}nav a.na{order:35}
+.eyebrow2{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;letter-spacing:.2em;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.h2x{font-weight:800;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 8px;letter-spacing:-.02em;line-height:1.2}.sub2{color:var(--mut);margin:0 0 26px}
+.livegrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.livel{padding:16px;display:flex;flex-direction:column;gap:16px;border-color:rgba(255,255,255,.6)}.livel .screen{flex:none;width:100%}.livel .lt{flex:none}
+.liver{position:relative;min-height:340px;padding:0}.liver .in{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:12px}
+.liver h3{margin:0;font-size:1.05rem}.rl{flex:1;min-height:0;overflow:auto;margin:0 -6px;padding:0 6px;scrollbar-width:thin}
+.ri{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:10px 8px;border-radius:12px;border:1px solid transparent;align-items:baseline}
+.ri .rt{font:700 .95rem ui-monospace,Menlo,monospace;color:var(--mut)}.ri b{display:block;font-size:.95rem;line-height:1.3}.ri small{color:var(--mut);font-size:.78rem;display:block}
+.ri.past{opacity:.45}.ri.now{background:rgba(139,150,255,.22);border-color:#fff}.ri.now .rt{color:#fff}
+@media(max-width:900px){.livegrid{grid-template-columns:1fr}.liver{min-height:0}.liver .in{position:static}.rl{max-height:380px;flex:none}}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rc{display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid var(--line);transition:.25s}
+.rc.on{border-color:#fff;box-shadow:0 0 34px rgba(139,150,255,.45)}.rc .rtop{display:flex;justify-content:space-between;align-items:center}.rc .ico{font-size:2rem;line-height:1}.rc .badge{margin:0}
+.rc h3{margin:0;font-size:1.3rem}.rc .rdesc{color:var(--mut);font-size:.9rem;margin:0}
+.rc .nowp{background:rgba(0,0,0,.28);border-radius:14px;padding:12px 14px}.rc .nowp small{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rc .nowp b{display:block;font-size:1.02rem;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.rc .pb{height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}.rc .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b96ff,#fff);transition:width 1s linear}
+.rc .nxt{font-size:.82rem;color:var(--mut);min-height:1em}.rc .vb{width:100%;margin:0}
+.trk{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:.88rem}.trk .tt{flex:1;min-width:0;overflow-wrap:anywhere}.trk small{color:var(--mut);white-space:nowrap}.trk .btn{margin:0}
+textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border-radius:12px;padding:11px 14px;font:inherit;font-size:.95rem;width:100%;resize:vertical;line-height:1.6}textarea:focus{outline:2px solid var(--acc)}
+.ov{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#05052a,#14145a 60%,#2a2ab0);overflow:auto;display:none}.ov.show{display:block}
+.rd{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,48px) 20px 90px}.rd .cls{float:right;margin:0}
+.rd h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.02em;margin:14px 0 10px;overflow-wrap:anywhere}
+.rd .meta{color:var(--acc);font:600 .78rem ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding-top:10px}
+.rd .cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:18px 0}
+.rd .lead{font-size:1.2rem;color:var(--mut);font-weight:300;margin:0 0 22px}
+.rd .bd{font-size:1.08rem;line-height:1.8;overflow-wrap:anywhere}.rd .bd p{margin:0 0 1.1em}.rd .bd h2{margin:1.6em 0 .5em;font-size:1.6rem}.rd .bd h3{margin:1.4em 0 .4em;font-size:1.25rem}
+.rd .bd ul{padding-left:1.3em;margin:0 0 1.1em}.rd .bd blockquote{margin:0 0 1.1em;padding:4px 18px;border-left:3px solid var(--acc);color:var(--mut);font-style:italic}.rd .bd a{color:var(--acc)}
+.nc.art{cursor:pointer}.nc.art .more{pointer-events:none}
 </style>
 </head>
 <body>
@@ -164,7 +196,7 @@ select{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border
 <div class="ticker" id="ticker"><b>PILNE</b><div class="tk"><div id="tk"></div></div></div>
 <header>
 <a href="#top"><img class="logo" alt="VHS"></a>
-<nav><a href="#na-zywo">Na żywo</a><a href="#program">Ramówka</a><a href="#aktualnosci">Aktualności</a><a href="#preselekcje">Preselekcje</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></nav>
+<nav><a href="#na-zywo">Na żywo</a><a href="#program">Ramówka</a><a href="#aktualnosci">Aktualności</a><a href="#preselekcje">Preselekcje</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a><a class="nr" href="#radio">Radio</a><a class="na" href="#artykuly">Artykuły</a></nav>
 </header>
 
 <div class="hero" id="top">
@@ -176,12 +208,19 @@ select{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border
 </div>
 
 <section id="na-zywo" class="rv"><div class="eyebrow">01 · Transmisja</div><h2>Teraz w VHS</h2><p class="sub">Aktualna emisja i najbliższy program.</p>
-<div class="card live"><div class="screen"><span class="badge red"><i></i><span>Na żywo</span></span><img class="logo" alt=""></div><div class="lt" id="live"></div></div><div id="livetools"></div></section>
+<div class="livegrid"><div class="card livel"><div class="screen"><span class="badge red"><i></i><span>Na żywo</span></span><img class="logo" alt=""></div><div class="lt" id="live"></div></div>
+<aside class="card liver"><div class="in"><h3 class="rh">Ramówka · <span id="rch"></span></h3><div class="rl" id="rlist"></div><a class="btn sm" href="#program" style="text-align:center">Cała ramówka ↓</a></div></aside></div><div id="livetools"></div></section>
 
 <section id="program" class="rv"><div class="eyebrow">02 · Ramówka</div><h2>Program telewizyjny</h2><p class="sub">Program stacji na dziś i kolejne dni.</p>
 <div class="tabs" id="dys"></div><div class="tabs" id="chs"></div><div class="tzn" id="tzn"></div><div class="grid" id="shows"></div><div id="addshow"></div><div id="schtools"></div></section>
 
+<section id="radio" class="rv"><div class="eyebrow2">Radio</div><div class="h2x">Radio VHS</div><p class="sub2">Trzy stacje, które grają non stop – wszyscy słuchacze słyszą ten sam utwór w tym samym momencie.</p>
+<div class="rgrid" id="radios"></div></section>
+
 <section id="aktualnosci" class="rv"><div class="eyebrow">03 · Wiadomości</div><h2>Aktualności</h2><p class="sub">Najnowsze informacje ze stacji.</p><div id="news" class="ngrid"></div><div class="morenews" id="morenews"></div><div id="addnews"></div></section>
+
+<section id="artykuly" class="rv"><div class="eyebrow2">Publicystyka</div><div class="h2x">Artykuły</div><p class="sub2">Dłuższe teksty, reportaże i felietony.</p>
+<div id="arts" class="ngrid"></div><div id="addart" style="margin-top:16px"></div></section>
 
 <section id="preselekcje" class="rv"><div class="eyebrow">04 · Muzyka</div><h2>Preselekcje</h2><p class="sub">Zapowiedzi uczestników, głosowanie widzów i ranking – wszystko na żywo.</p>
 <div class="stage">
@@ -209,10 +248,11 @@ select{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border
 
 <footer><div class="fi"><div><img class="logo" alt="VHS"><p>Wspólny nadawca telewizyjny Libii i Cypru.</p></div>
 <div><a href="#na-zywo">Na żywo</a><a href="#program">Ramówka</a><a href="#aktualnosci">Aktualności</a></div>
-<div><a href="#preselekcje">Preselekcje</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></div></div>
+<div><a href="#preselekcje">Preselekcje</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></div><div><a href="#radio">Radio</a><a href="#artykuly">Artykuły</a></div></div>
 <div class="copy">© 2026 VHS – Libya &amp; Cyprus Broadcaster</div>
 <div class="copy" id="lgw" style="margin-top:10px"><a href="#admin" id="lg" style="color:inherit;opacity:.35;text-decoration:none">🔒 panel</a></div></footer>
 
+<div class="ov" id="rd"><div class="rd" id="rdi"></div></div><div class="ov" id="aed"><div class="rd" id="aedi"></div></div>
 <div id="bar"><button class="btn sm" id="tog">✎ Edytuj stronę</button><button class="btn sm solid" id="save" style="display:none">Zapisz</button><button class="btn sm" id="cancel" style="display:none">Anuluj</button><button class="btn sm" id="bk">💾 Kopia</button><button class="btn sm" id="rs">📂 Przywróć</button><button class="btn sm" id="out">Wyloguj</button><span id="msg"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3"></script>
@@ -243,7 +283,8 @@ async function refresh(){
   ck(r[1]).forEach(function(x){data.entries[x.id]={country:x.country,artist:x.artist,song:x.song};});
   ck(r[2]).forEach(function(x){var o={};if(x.libya)o.libya=x.libya;if(x.cyprus)o.cyprus=x.cyprus;data.votes[x.uid]=o;});
   ck(r[3]).forEach(function(x){data.scores[x.id]={jury:x.jury,scored:x.scored};});
-  S={admin:admin,uid:uid,data:data};
+  var ar=await sb.from('articles').select('id,title,lead,img,author,published_at').order('published_at',{ascending:false}).order('created_at',{ascending:false});
+  S={admin:admin,uid:uid,data:data,articles:ar.error?[]:(ar.data||[]),articlesOk:!ar.error};
   L.slice().forEach(function(l){l.check();});
 }
 function resolve(p){var a=p.split('/');if(a[0]==='votes'&&a[1]==='anon'&&S&&S.uid)a[1]=S.uid;return a;}
@@ -289,7 +330,7 @@ function col(name){return{
 };}
 var DB={doc:doc,collection:col};
 var USER={canEdit:function(){return !!(S&&S.admin);},id:function(){return (S&&S.uid)||'anon';},can:function(){return true;}};
-var ASSETS={upload:async function(blob){var name=rand()+'.jpg';ck(await sb.storage.from('photos').upload(name,blob,{contentType:'image/jpeg',upsert:false}));return{id:name};}};
+var ASSETS={upload:async function(blob,ext,type){var name=rand()+'.'+(ext||'jpg');ck(await sb.storage.from('photos').upload(name,blob,{contentType:type||'image/jpeg',upsert:false}));return{id:name};}};
 window.claude={
   use:function(n){
     if(!ready){ready=(async function(){
@@ -301,6 +342,11 @@ window.claude={
   }
 };
 window.VHS={
+  watchArticles:function(cb){return window.claude.use('db').then(function(){return listen(function(){return{list:(S&&S.articles)||[],ok:!!(S&&S.articlesOk)};},cb);});},
+  articleGet:async function(id){await window.claude.use('db');return ck(await sb.from('articles').select('id,title,lead,body,img,author,published_at').eq('id',id).maybeSingle());},
+  articleSave:async function(a){await window.claude.use('db');var row={title:a.title,lead:a.lead||'',body:a.body||'',img:a.img||null,author:a.author||'',published_at:a.published_at};
+    var r=a.id?await sb.from('articles').update(row).eq('id',a.id).select('id'):await sb.from('articles').insert(row).select('id');var d=ck(r);await refresh();return d&&d[0]&&d[0].id;},
+  articleDelete:async function(id){await window.claude.use('db');ck(await sb.from('articles').delete().eq('id',id));await refresh();},
   photoUrl:function(id){return SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/public/photos/'+encodeURIComponent(id);},
   login:async function(email,pw){
     await window.claude.use('db');
@@ -324,7 +370,8 @@ document.querySelectorAll('img.logo').forEach(function(i){i.src=LOGO;});
 var D={
 tagline:'Telewizja Libii i Cypru. Informacje, muzyka, sport i rozrywka – przez całą dobę.',
 live:{time:'Teraz',title:'VHS Wiadomości – wydanie główne',desc:'Najważniejsze informacje z Libii, Cypru i regionu.',m3u:'',channels:[]},
-tz:'Europe/Warsaw',
+tz:'Europe/Warsaw',liveChannel:'VHS Libia',
+radios:[{id:'radio',name:'VHS Radio',desc:'Główna stacja radiowa VHS – muzyka przez całą dobę.',tracks:[]},{id:'xmas',name:'VHS Xmas',desc:'Świąteczne granie non stop.',tracks:[]},{id:'cupcakke',name:'VHS CupcakKe',desc:'Stacja z muzyką prosto z playlisty VHS.',tracks:[]}],
 shows:[
 {time:'18:00',channel:'VHS Libia',title:'Wiadomości wieczorne',desc:'Serwis informacyjny z Trypolisu i Bengazi.'},
 {time:'19:30',channel:'VHS Cypr',title:'Kuchnia śródziemnomorska',desc:'Program kulinarny prosto z Limassol.'}],
@@ -347,11 +394,11 @@ function sure(label,fn){var b=btn(label,function(){if(b.dataset.a!=='1'){b.datas
 function fail(){msg('Nie zapisano – spróbuj ponownie');}
 function mins(s){var m=/^(\d{1,2}):(\d{2})/.exec(s.time||'');return m?(+m[1])*60+(+m[2]):9999;}
 function shrink(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no();},'image/jpeg',.85);};im.onerror=no;im.src=u;});}
-function pickPhoto(){return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept='image/*';
+function pickPhoto(st){var M=st||msg;return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept='image/*';
 i.onchange=async function(){var f=i.files[0];if(!f)return res(null);
-try{msg('Wysyłam zdjęcie…');var as=await claude.use('assets');if(!as){msg('Brak dostępu do wysyłania zdjęć');return res(null);}
-var r=await as.upload(await shrink(f));msg('Zdjęcie dodane ✓');setTimeout(msg,2500);res(r.id);}
-catch(e){msg('Nie udało się wysłać zdjęcia');res(null);}};i.click();});}
+try{M('Wysyłam zdjęcie…');var as=await claude.use('assets');if(!as){M('Brak dostępu do wysyłania zdjęć');return res(null);}
+var r=await as.upload(await shrink(f));M('Zdjęcie dodane ✓');setTimeout(M,2500);res(r.id);}
+catch(e){M('Nie udało się wysłać zdjęcia');res(null);}};i.click();});}
 function pic(id){if(id){var i=E('img',null,'ph');i.src=VHS.photoUrl(id);i.alt='';return i;}return E('div','🎤','ph');}
 function phs(c,o){if(o.img)c.appendChild(pic(o.img));
 if(edit)c.appendChild(btn(o.img?'📷 Zmień zdjęcie':'📷 Dodaj zdjęcie',async function(){var id=await pickPhoto();if(id){o.img=id;render();}}));}
@@ -365,10 +412,10 @@ function dayIdx(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?Math.r
 function endMin(s,st){var m=/^(\d{1,2}):(\d{2})/.exec(s.end||'');if(!m)return null;var e=(+m[1])*60+(+m[2]);return e<=st?e+1440:e;}
 function norm(s){return (s||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function dlabel(d,N){var t0=dayIdx(N.date),i=dayIdx(d);if(i===t0)return 'Dziś';if(i===t0+1)return 'Jutro';var w=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'][new Date(i*86400000).getUTCDay()];return w+' '+d.slice(8,10)+'.'+d.slice(5,7);}
-function liveNow(chName){
+function liveNow(chName,strict){
 var N=nowIn(C.tz),t0=dayIdx(N.date),ev=[],src=C.shows.filter(function(s){return mins(s)<9999;});
-if(!chName){var fc=src.filter(function(s){return s.channel;})[0];chName=fc&&fc.channel;}
-if(chName){var f=src.filter(function(s){return norm(s.channel)===norm(chName);});if(f.length)src=f;}
+if(!chName&&!strict){var fc=src.filter(function(s){return s.channel;})[0];chName=fc&&fc.channel;}
+if(chName){var f=src.filter(function(s){return norm(s.channel)===norm(chName);});if(f.length)src=f;else if(strict)src=[];}
 src.forEach(function(s){var m=mins(s);if(s.date){var d=dayIdx(s.date);if(!isNaN(d))ev.push({s:s,k:d*1440+m});}else[-1,0,1].forEach(function(o){ev.push({s:s,k:(t0+o)*1440+m});});});
 ev.sort(function(a,b){return a.k-b.k;});
 var nk=t0*1440+N.min,cur=null,nx=null;
@@ -436,7 +483,7 @@ if(cs.length<=8){cs.forEach(function(c,i){w.appendChild(btn(c.name||('Kanał '+(
 else{var s=document.createElement('select');cs.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c.name||('Kanał '+(i+1));if(i===selCh)o.selected=true;s.appendChild(o);});s.onchange=function(){pick(+s.value);};w.appendChild(s);}
 return w;}
 function renderLive(){
-var lv=$('live');lv.textContent='';var L=C.live,cs=chans(),cn=cs[selCh],LN=liveNow(cn&&cn.name),auto=!edit&&L.auto!==false&&LN.cur,b=E('span',null,'badge');
+var lv=$('live');lv.textContent='';var L=C.live,cs=chans(),cn=cs[selCh],LN=liveNow(C.liveChannel||'VHS Libia',true),auto=!edit&&L.auto!==false&&LN.cur,b=E('span',null,'badge');
 if(auto){b.appendChild(E('span','Teraz · '+LN.cur.time));lv.appendChild(b);lv.appendChild(E('h3',LN.cur.title));if(LN.cur.desc)lv.appendChild(E('p',LN.cur.desc));}
 else{b.appendChild(F('span',L,'time'));lv.appendChild(b);lv.appendChild(F('h3',L,'title'));lv.appendChild(F('p',L,'desc'));}
 if(edit)lv.appendChild(E('p','Gdy ramówka jest wypełniona, ten blok sam pokazuje bieżący program. Pola powyżej to tekst zapasowy.','nd'));
@@ -491,7 +538,7 @@ var sh=$('shows');sh.textContent='';
 var list=edit?C.shows.slice():C.shows.filter(function(s){return (fch==='Wszystkie'||s.channel===fch)&&(!fday||!s.date||s.date===fday);}).sort(function(a,b){return mins(a)-mins(b);});
 var cache={};function cur(ch){var k=ch||'';if(!(k in cache))cache[k]=liveNow(ch).cur;return cache[k];}
 if(!list.length)sh.appendChild(E('div',edit?'Brak programów – dodaj poniżej albo wczytaj z pliku.':'Brak programów na ten dzień.','empty'));
-list.forEach(function(s){var now=!edit&&cur(s.channel)===s,c=E('div',null,'card'+(now?' now':''));
+list.forEach(function(s){var now=!edit&&norm(s.channel)===norm(C.liveChannel||'VHS Libia')&&cur(s.channel)===s,c=E('div',null,'card'+(now?' now':''));
 if(edit){var x=E('button','Usuń','x');x.onclick=function(){C.shows.splice(C.shows.indexOf(s),1);render();};c.appendChild(x);}
 phs(c,s);
 if(edit){c.appendChild(E('div','Data (RRRR-MM-DD, może być puste)','nd'));c.appendChild(F('div',s,'date','nd'));c.appendChild(E('div','Godzina od (GG:MM)','nd'));}
@@ -512,6 +559,7 @@ function renderTools(){var t=$('schtools');t.textContent='';if(!edit)return;
 var box=E('div',null,'adm');box.appendChild(E('div','📥 Ramówka z pliku','at'));
 var row=E('div',null,'row');row.appendChild(btn('Wczytaj plik – zastąp ramówkę',function(){importSchedule(false);},'solid'));row.appendChild(btn('Wczytaj plik – dołącz',function(){importSchedule(true);}));row.appendChild(btn('⬇ Pobierz wzór (CSV)',function(){dl('ramowka-wzor.csv',sampleCsv(),'text/csv');}));box.appendChild(row);
 var r2=E('div',null,'row');r2.appendChild(E('span','Strefa czasowa godzin w ramówce:','nd'));var tz=document.createElement('input');tz.value=C.tz||'Europe/Warsaw';tz.placeholder='np. Europe/Warsaw, Africa/Tripoli, Asia/Nicosia';tz.oninput=function(){C.tz=tz.value.trim();};r2.appendChild(tz);box.appendChild(r2);
+var r3=E('div',null,'row');r3.appendChild(E('span','Kanał ramówki przy transmisji:','nd'));var lc=document.createElement('input');lc.value=C.liveChannel||'VHS Libia';lc.oninput=function(){C.liveChannel=lc.value.trim();};r3.appendChild(lc);box.appendChild(r3);
 box.appendChild(E('p','Obsługiwane pliki: CSV (z Excela: „Zapisz jako CSV”), XMLTV (.xml) i JSON. Kolumny CSV: data, godzina, koniec, kanal, tytul, opis. Data jest opcjonalna – bez niej program powtarza się codziennie. Godziny podawaj w strefie wpisanej powyżej. Zmiany trafią na stronę po kliknięciu „Zapisz”.','nd'));
 t.appendChild(box);}
 /* ---------- aktualności ---------- */
@@ -533,6 +581,122 @@ $('addnews').textContent='';if(edit)$('addnews').appendChild(btn('+ Dodaj wiadom
 var tk=$('tk');tk.textContent='';var tt=C.news.slice(0,5).map(function(n){return n.title;}).filter(Boolean);
 tt.concat(tt).forEach(function(x){tk.appendChild(E('span',x));});$('ticker').style.display=tt.length?'':'none';}
 
+/* ---------- ramówka obok transmisji ---------- */
+function renderLiveSchedule(){var ch=C.liveChannel||'VHS Libia',N=nowIn(C.tz),LN=liveNow(ch,true);
+$('rch').textContent=ch;var rl=$('rlist');rl.textContent='';
+var list=C.shows.filter(function(s){return norm(s.channel)===norm(ch)&&mins(s)<9999&&(!s.date||s.date===N.date);}).sort(function(a,b){return mins(a)-mins(b);});
+if(!list.length){rl.appendChild(E('div','Brak programów na dziś.','empty'));return;}
+var nowEl=null;
+list.forEach(function(s){var isNow=LN.cur===s,r=E('div',null,'ri'+(isNow?' now':(mins(s)<=N.min?' past':'')));r.appendChild(E('div',s.time,'rt'));
+var d=E('div');d.appendChild(E('b',s.title));if(s.desc)d.appendChild(E('small',s.desc));r.appendChild(d);rl.appendChild(r);if(isNow)nowEl=r;});
+if(nowEl)rl.scrollTop=Math.max(0,nowEl.offsetTop-rl.offsetTop-8);}
+function saveNow(){var o=cl(C);o.results=cl(restoreRes?restoreRes.results:(saved.results||{}));o.vote=cl(restoreRes?restoreRes.vote:(saved.vote||{}));msg('Zapisuję…');
+return db.doc('site/content').set(o).then(function(){saved=cl(o);msg('Zapisano ✓');setTimeout(msg,2500);}).catch(function(){msg('Nie udało się zapisać');});}
+/* ---------- radio (wirtualna antena: wszyscy słuchają tego samego momentu playlisty) ---------- */
+var RA=null,curRadio='',RR={},raErr=0;
+function fmt(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2);}
+function findRadio(id){return (C.radios||[]).filter(function(r){return r.id===id;})[0];}
+function radioNow(r){var tr=((r&&r.tracks)||[]).filter(function(t){return t&&t.file&&t.dur>0;});if(!tr.length)return null;
+var tot=0;tr.forEach(function(t){tot+=t.dur;});var pos=(Date.now()/1000)%tot,i=0;while(i<tr.length-1&&pos>=tr[i].dur){pos-=tr[i].dur;i++;}
+return{track:tr[i],next:tr[(i+1)%tr.length],off:pos};}
+function audioEl(){if(!RA){RA=new Audio();RA.preload='none';
+RA.onended=function(){var r=findRadio(curRadio);if(r)tune(r,true);};
+RA.onplaying=function(){raErr=0;if(RR[curRadio])RR[curRadio].err.textContent='';};
+RA.onerror=function(){var r=findRadio(curRadio);if(!r)return;raErr++;if(raErr>3){if(RR[r.id])RR[r.id].err.textContent='Nie udało się odtworzyć plików tej playlisty.';stopRadio();return;}setTimeout(function(){if(curRadio===r.id)tune(r,true);},1500);};}return RA;}
+function tune(r,auto){var n=radioNow(r);if(!n){if(RR[r.id])RR[r.id].err.textContent='Ta playlista jest jeszcze pusta.';return;}
+var a=audioEl();curRadio=r.id;a.src=VHS.photoUrl(n.track.file);var off=n.off;
+a.onloadedmetadata=function(){try{if(off>1&&a.duration&&off<a.duration-1)a.currentTime=off;}catch(e){}};
+var p=a.play();if(p&&p.catch)p.catch(function(){if(!auto&&RR[r.id])RR[r.id].err.textContent='Przeglądarka zablokowała odtwarzanie – kliknij jeszcze raz.';});updRadioUI();}
+function stopRadio(){curRadio='';if(RA){RA.pause();RA.removeAttribute('src');try{RA.load();}catch(e){}}updRadioUI();}
+function updRadioUI(){Object.keys(RR).forEach(function(id){var r=findRadio(id),x=RR[id];if(!r||!x)return;var n=radioNow(r);
+if(!n){x.nt.textContent='Playlista jest jeszcze pusta';x.nx.textContent='';x.pi.style.width='0';}
+else{x.nt.textContent=n.track.title;x.nx.textContent='Następnie: '+n.next.title;x.pi.style.width=Math.min(100,n.off/n.track.dur*100)+'%';}
+x.card.classList.toggle('on',curRadio===id);if(x.btn)x.btn.textContent=curRadio===id?'⏹ Stop':'▶ Słuchaj';});}
+function audioDur(f){return new Promise(function(res){var a=new Audio(),u=URL.createObjectURL(f);a.preload='metadata';a.onloadedmetadata=function(){var d=a.duration;URL.revokeObjectURL(u);res(isFinite(d)?Math.round(d):0);};a.onerror=function(){URL.revokeObjectURL(u);res(0);};a.src=u;});}
+function addTracks(r){var i=document.createElement('input');i.type='file';i.accept='audio/*,.mp3,.m4a,.ogg,.wav,.aac,.flac';i.multiple=true;
+i.onchange=async function(){var fs=Array.prototype.slice.call(i.files);if(!fs.length)return;var as=await claude.use('assets');if(!as){msg('Brak uprawnień do wgrywania');return;}
+r.tracks=r.tracks||[];var ok=0;
+for(var k=0;k<fs.length;k++){var f=fs[k];msg('Wgrywam '+(k+1)+'/'+fs.length+': '+f.name);
+if(f.size>50*1024*1024){msg('Plik '+f.name+' jest za duży (limit 50 MB) – pominięty.');continue;}
+try{var dur=await audioDur(f),m=/\.([a-z0-9]{2,5})$/i.exec(f.name),ext=m?m[1].toLowerCase():'mp3',res=await as.upload(f,ext,f.type||'audio/mpeg');
+r.tracks.push({title:f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' '),file:res.id,dur:dur});ok++;}catch(e){msg('Nie udało się wgrać: '+f.name);}}
+if(ok){render();saveNow();}};i.click();}
+function renderRadios(){var g=$('radios');g.textContent='';RR={};
+(C.radios||[]).forEach(function(r){var c=E('div',null,'rc'+(curRadio===r.id?' on':''));
+if(edit){c.appendChild(F('h3',r,'name'));c.appendChild(F('p',r,'desc','rdesc'));
+r.tracks=r.tracks||[];c.appendChild(E('div','Playlista ('+r.tracks.length+')','nd'));
+r.tracks.forEach(function(t,i){var row=E('div',null,'trk');row.appendChild(E('span',(i+1)+'.'));row.appendChild(F('span',t,'title','tt'));row.appendChild(E('small',t.dur?fmt(t.dur):'brak długości'));
+if(i>0)row.appendChild(btn('↑',function(){r.tracks.splice(i-1,0,r.tracks.splice(i,1)[0]);render();}));
+if(i<r.tracks.length-1)row.appendChild(btn('↓',function(){r.tracks.splice(i+1,0,r.tracks.splice(i,1)[0]);render();}));
+row.appendChild(btn('✕',function(){r.tracks.splice(i,1);render();},'danger'));c.appendChild(row);});
+c.appendChild(btn('＋ Dodaj pliki audio',function(){addTracks(r);},'solid'));
+c.appendChild(E('p','Wgrane pliki zapisują się od razu. Kolejność i usuwanie – po kliknięciu „Zapisz”. Utwory lecą po kolei w pętli, a wszyscy słuchacze słyszą ten sam moment.','nd'));
+g.appendChild(c);return;}
+var top=E('div',null,'rtop');top.appendChild(E('span','📻','ico'));var bd=E('span',null,'badge red');bd.appendChild(E('i'));bd.appendChild(E('span','Na antenie'));top.appendChild(bd);c.appendChild(top);
+c.appendChild(E('h3',r.name));if(r.desc)c.appendChild(E('p',r.desc,'rdesc'));
+var np=E('div',null,'nowp');np.appendChild(E('small','Teraz leci'));var nt=E('b','—');np.appendChild(nt);var pb=E('div',null,'pb'),pi=E('i');pb.appendChild(pi);np.appendChild(pb);c.appendChild(np);
+var nx=E('div',null,'nxt');c.appendChild(nx);var er=E('div',null,'nxt');er.style.color='#ff8ea3';c.appendChild(er);
+var b=btn('▶ Słuchaj',function(){if(curRadio===r.id)stopRadio();else tune(r);},'solid');b.classList.add('vb');c.appendChild(b);
+RR[r.id]={card:c,nt:nt,pi:pi,nx:nx,err:er,btn:b};g.appendChild(c);});
+updRadioUI();}
+/* ---------- artykuły ---------- */
+var ARTS=[],artsOk=true;
+function fmtDate(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?m[3]+'.'+m[2]+'.'+m[1]:(d||'');}
+function inl(parent,t){var re=/\*\*([^*]+)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,last=0,m;
+while((m=re.exec(t))){if(m.index>last)parent.appendChild(document.createTextNode(t.slice(last,m.index)));
+if(m[1]!==undefined)parent.appendChild(E('strong',m[1]));else{var a=E('a',m[2]);a.href=m[3];a.target='_blank';a.rel='noopener noreferrer';parent.appendChild(a);}last=re.lastIndex;}
+if(last<t.length)parent.appendChild(document.createTextNode(t.slice(last)));}
+function renderBody(text){var f=document.createDocumentFragment();
+String(text||'').replace(/\r/g,'').split(/\n{2,}/).forEach(function(b){b=b.trim();if(!b)return;var m;
+if((m=/^(#{1,2})\s+(.+)$/.exec(b))&&b.indexOf('\n')<0){var h=E(m[1].length===1?'h2':'h3');inl(h,m[2]);f.appendChild(h);return;}
+if(/^(- |\* )/.test(b)){var ul=E('ul');b.split('\n').forEach(function(l){l=l.replace(/^(- |\* )/,'').trim();if(l){var li=E('li');inl(li,l);ul.appendChild(li);}});f.appendChild(ul);return;}
+if(/^>\s?/.test(b)){var q=E('blockquote');inl(q,b.split('\n').map(function(l){return l.replace(/^>\s?/,'');}).join(' '));f.appendChild(q);return;}
+var p=E('p');b.split('\n').forEach(function(l,i){if(i)p.appendChild(document.createElement('br'));inl(p,l);});f.appendChild(p);});return f;}
+function renderArts(){var g=$('arts');if(!g)return;g.textContent='';
+if(!ARTS.length)g.appendChild(E('div','Brak artykułów.','empty'));
+ARTS.forEach(function(a){var c=E('article',null,'card nc art');if(a.img)c.appendChild(pic(a.img));var bd=E('div',null,'nb');
+bd.appendChild(E('div',fmtDate(a.published_at)+(a.author?' · '+a.author:''),'nd'));bd.appendChild(E('h3',a.title));if(a.lead)bd.appendChild(E('p',a.lead));
+bd.appendChild(E('span','Czytaj artykuł →','more'));
+if(admin){var ed=btn('✎ Edytuj',function(e){e.stopPropagation();editArt(a.id);});ed.style.alignSelf='flex-start';ed.style.marginTop='8px';bd.appendChild(ed);}
+c.appendChild(bd);c.onclick=function(){openArt(a.id);};g.appendChild(c);});
+var ad=$('addart');ad.textContent='';
+if(admin){ad.appendChild(btn('✎ Napisz nowy artykuł',function(){editArt(null);},'solid'));if(!artsOk)ad.appendChild(E('p','Artykuły nie są jeszcze włączone w bazie – uruchom w Supabase skrypt z pliku supabase-artykuly.sql.','nd'));}}
+function lockScroll(v){document.body.style.overflow=v?'hidden':'';}
+async function openArt(id,noHash){var ov=$('rd'),box=$('rdi');box.textContent='';box.appendChild(E('div','Wczytuję…','empty'));ov.classList.add('show');lockScroll(true);ov.scrollTop=0;
+if(!noHash)history.replaceState(null,'','#a-'+id);
+var a=null;try{a=await VHS.articleGet(id);}catch(e){}
+box.textContent='';var cb=btn('✕ Zamknij',closeArt);cb.classList.add('cls');box.appendChild(cb);
+if(!a){box.appendChild(E('div','Nie znaleziono artykułu.','empty'));return;}
+box.appendChild(E('div',fmtDate(a.published_at)+(a.author?' · '+a.author:''),'meta'));box.appendChild(E('h1',a.title));
+if(a.lead)box.appendChild(E('p',a.lead,'lead'));
+if(a.img){var im=E('img',null,'cover');im.src=VHS.photoUrl(a.img);im.alt='';box.appendChild(im);}
+var bd=E('div',null,'bd');bd.appendChild(renderBody(a.body));box.appendChild(bd);
+if(admin){var ed=btn('✎ Edytuj ten artykuł',function(){closeArt();editArt(a.id);});box.appendChild(ed);}}
+function closeArt(){$('rd').classList.remove('show');if(!$('aed').classList.contains('show'))lockScroll(false);if(/^#a-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#artykuly');}
+function hashArt(){var m=/^#a-([A-Za-z0-9_-]+)$/.exec(location.hash);if(m)openArt(m[1],true);}
+function editArt(id){var ov=$('aed'),box=$('aedi');box.textContent='';ov.classList.add('show');lockScroll(true);ov.scrollTop=0;
+(async function(){var a={title:'',lead:'',body:'',img:'',author:'',published_at:nowIn(C.tz).date};
+if(id){box.appendChild(E('div','Wczytuję…','empty'));try{a=(await VHS.articleGet(id))||a;}catch(e){}box.textContent='';}
+box.appendChild(E('h3','✎ Edytor artykułu'));
+var st=E('span',null,'nd');
+function lab(t){box.appendChild(E('div',t,'nd'));}
+function inp(v,ph,max){var i=document.createElement('input');i.value=v||'';i.placeholder=ph;if(max)i.maxLength=max;i.style.width='100%';return i;}
+lab('Tytuł');var ti=inp(a.title,'Tytuł artykułu',200);box.appendChild(ti);
+lab('Data publikacji i autor');var r1=E('div',null,'row');var di=document.createElement('input');di.type='date';di.value=a.published_at||'';var au=inp(a.author,'Autor (opcjonalnie)',80);r1.appendChild(di);r1.appendChild(au);box.appendChild(r1);
+lab('Krótki wstęp (widoczny na liście, do 600 znaków)');var le=document.createElement('textarea');le.rows=3;le.maxLength=600;le.value=a.lead||'';box.appendChild(le);
+lab('Okładka');var cv=E('div',null,'row');var pv=E('img',null,'ph');pv.style.maxWidth='260px';pv.style.display=a.img?'block':'none';if(a.img)pv.src=VHS.photoUrl(a.img);box.appendChild(pv);
+cv.appendChild(btn('📷 Wybierz okładkę',async function(){var x=await pickPhoto(function(t){st.textContent=t||'';});if(x){a.img=x;pv.src=VHS.photoUrl(x);pv.style.display='block';}}));
+cv.appendChild(btn('Usuń okładkę',function(){a.img='';pv.style.display='none';},'danger'));box.appendChild(cv);
+lab('Treść artykułu');var bo=document.createElement('textarea');bo.rows=22;bo.value=a.body||'';bo.style.minHeight='360px';box.appendChild(bo);
+box.appendChild(E('p','Akapity oddzielaj pustą linią. Nagłówki: „# Tytuł” i „## Podtytuł”. Pogrubienie: **tekst**. Lista: linie zaczynające się od „- ”. Cytat: „> tekst”. Link: [napis](https://adres).','nd'));
+var ac=E('div',null,'actions');
+ac.appendChild(btn('💾 Zapisz artykuł',async function(){if(!ti.value.trim()){st.textContent='Wpisz tytuł.';return;}st.textContent='Zapisuję…';
+try{var nid=await VHS.articleSave({id:id,title:ti.value.trim(),lead:le.value.trim(),body:bo.value,img:a.img||'',author:au.value.trim(),published_at:di.value||nowIn(C.tz).date});if(!id&&nid)id=nid;st.textContent='Zapisano ✓';}
+catch(e){st.textContent='Nie udało się zapisać: '+(e.message||'błąd');}},'solid'));
+ac.appendChild(btn('Zamknij',function(){ov.classList.remove('show');if(!$('rd').classList.contains('show'))lockScroll(false);}));
+if(id)ac.appendChild(sure('Usuń artykuł',async function(){try{await VHS.articleDelete(id);ov.classList.remove('show');lockScroll(false);}catch(e){st.textContent='Nie udało się usunąć.';}}));
+ac.appendChild(st);box.appendChild(ac);})();}
+
 function render(){
 applyTexts();
 var tg=$('tagline');tg.textContent='';tg.appendChild(F('span',C,'tagline'));
@@ -540,7 +704,7 @@ renderLive();
 renderShows();renderNews();
 var ab=$('about');ab.textContent='';ab.appendChild(F('span',C,'about'));
 var co=$('contact');co.textContent='';co.appendChild(F('span',C,'contact'));
-renderTools();renderLiveTools();setupPlayer();
+renderTools();renderLiveTools();setupPlayer();renderLiveSchedule();renderRadios();renderArts();
 renderEntries();}
 
 var VC={};
@@ -649,7 +813,8 @@ var TS=['#ticker b','.rec .rl','header nav a','.hero .btn','.chip','.eyebrow','s
 TS.forEach(function(s,si){document.querySelectorAll(s).forEach(function(el,i){if(el.children.length)return;el.dataset.d=el.textContent;el.dataset.k=si+'_'+i;TE.push(el);
 if(el.tagName==='A')el.addEventListener('click',function(ev){if(edit)ev.preventDefault();});
 el.addEventListener('input',function(){if(edit){C.t=C.t||{};C.t[el.dataset.k]=el.textContent;}});});});
-tick();setInterval(tick,1000);setInterval(function(){if(!edit){renderLive();renderShows();}},30000);
+tick();setInterval(tick,1000);setInterval(function(){if(!edit){renderLive();renderShows();renderLiveSchedule();}},30000);setInterval(updRadioUI,1000);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('rd').classList.contains('show')&&!$('aed').classList.contains('show'))closeArt();});
 render();
 try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
 document.querySelectorAll('.rv').forEach(function(s){io.observe(s);});}catch(e){document.querySelectorAll('.rv').forEach(function(s){s.classList.add('in');});}
@@ -663,6 +828,8 @@ var u=await claude.use('user');db=await claude.use('db');
 if(!db)return;
 admin=!!(u&&await u.canEdit());uid=u?await u.id():null;canVote=!!(uid&&(await u.can('data.write'))!==false);
 if(admin)$('bar').style.display='flex';
+if(window.VHS&&VHS.watchArticles){VHS.watchArticles(function(x){ARTS=x.list;artsOk=x.ok;renderArts();});}
+hashArt();window.addEventListener('hashchange',hashArt);
 db.doc('site/content').onSnapshot(function(s){if(s.exists){dbLoaded=true;var d=s.data();saved=Object.assign(cl(D),cl(d));if(!edit){C=cl(saved);render();}else{saved.results=cl(d.results||{});saved.vote=cl(d.vote||{});}}else renderEntries();},function(){});
 if(admin){db.collection('votes').onSnapshot(function(s){votes=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o;});renderEntries();},function(){});
 db.collection('scores').onSnapshot(function(s){scores={};s.docs.forEach(function(d){scores[d.id]=Object.assign({},d.data());});renderEntries();},function(){});}
