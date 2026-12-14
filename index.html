@@ -189,6 +189,10 @@ textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;bord
 .rd .bd{font-size:1.08rem;line-height:1.8;overflow-wrap:anywhere}.rd .bd p{margin:0 0 1.1em}.rd .bd h2{margin:1.6em 0 .5em;font-size:1.6rem}.rd .bd h3{margin:1.4em 0 .4em;font-size:1.25rem}
 .rd .bd ul{padding-left:1.3em;margin:0 0 1.1em}.rd .bd blockquote{margin:0 0 1.1em;padding:4px 18px;border-left:3px solid var(--acc);color:var(--mut);font-style:italic}.rd .bd a{color:var(--acc)}
 .nc.art{cursor:pointer}.nc.art .more{pointer-events:none}
+body:not(.editing) #program,body:not(.editing) a[href="#program"]{display:none!important}
+.pn{display:none;margin:0 0 14px;color:var(--mut);font-size:.85rem}body.editing .pn{display:block}
+.rlogo{width:64px;height:64px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.08);flex:none}
+.rc .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -211,7 +215,7 @@ textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;bord
 <div class="livegrid"><div class="card livel"><div class="screen"><span class="badge red"><i></i><span>Na żywo</span></span><img class="logo" alt=""></div><div class="lt" id="live"></div></div>
 <aside class="card liver"><div class="in"><h3 class="rh">Ramówka · <span id="rch"></span></h3><div class="rl" id="rlist"></div><a class="btn sm" href="#program" style="text-align:center">Cała ramówka ↓</a></div></aside></div><div id="livetools"></div></section>
 
-<section id="program" class="rv"><div class="eyebrow">02 · Ramówka</div><h2>Program telewizyjny</h2><p class="sub">Program stacji na dziś i kolejne dni.</p>
+<section id="program" class="rv"><div class="eyebrow">02 · Ramówka</div><h2>Program telewizyjny</h2><p class="sub">Program stacji na dziś i kolejne dni.</p><div class="pn">Ta sekcja jest widoczna tylko dla Ciebie w trybie edycji (tu wczytujesz ramówkę z pliku). Widzowie widzą ramówkę obok transmisji.</div>
 <div class="tabs" id="dys"></div><div class="tabs" id="chs"></div><div class="tzn" id="tzn"></div><div class="grid" id="shows"></div><div id="addshow"></div><div id="schtools"></div></section>
 
 <section id="radio" class="rv"><div class="eyebrow2">Radio</div><div class="h2x">Radio VHS</div><p class="sub2">Trzy stacje, które grają non stop – wszyscy słuchacze słyszą ten sam utwór w tym samym momencie.</p>
@@ -393,11 +397,11 @@ function btn(t,f,c){var b=E('button',t,'btn sm '+(c||''));b.onclick=f;return b;}
 function sure(label,fn){var b=btn(label,function(){if(b.dataset.a!=='1'){b.dataset.a='1';b.textContent='Na pewno?';setTimeout(function(){b.dataset.a='';b.textContent=label;},3000);return;}fn();},'danger');return b;}
 function fail(){msg('Nie zapisano – spróbuj ponownie');}
 function mins(s){var m=/^(\d{1,2}):(\d{2})/.exec(s.time||'');return m?(+m[1])*60+(+m[2]):9999;}
-function shrink(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no();},'image/jpeg',.85);};im.onerror=no;im.src=u;});}
-function pickPhoto(st){var M=st||msg;return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept='image/*';
+function shrink(f,png){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no();},png?'image/png':'image/jpeg',png?undefined:.85);};im.onerror=no;im.src=u;});}
+function pickPhoto(st,png){var M=st||msg;return new Promise(function(res){var i=document.createElement('input');i.type='file';i.accept='image/*';
 i.onchange=async function(){var f=i.files[0];if(!f)return res(null);
 try{M('Wysyłam zdjęcie…');var as=await claude.use('assets');if(!as){M('Brak dostępu do wysyłania zdjęć');return res(null);}
-var r=await as.upload(await shrink(f));M('Zdjęcie dodane ✓');setTimeout(M,2500);res(r.id);}
+var r=await as.upload(await shrink(f,png),png?'png':'jpg',png?'image/png':'image/jpeg');M('Zdjęcie dodane ✓');setTimeout(M,2500);res(r.id);}
 catch(e){M('Nie udało się wysłać zdjęcia');res(null);}};i.click();});}
 function pic(id){if(id){var i=E('img',null,'ph');i.src=VHS.photoUrl(id);i.alt='';return i;}return E('div','🎤','ph');}
 function phs(c,o){if(o.img)c.appendChild(pic(o.img));
@@ -623,7 +627,10 @@ r.tracks.push({title:f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' '),file:res.i
 if(ok){render();saveNow();}};i.click();}
 function renderRadios(){var g=$('radios');g.textContent='';RR={};
 (C.radios||[]).forEach(function(r){var c=E('div',null,'rc'+(curRadio===r.id?' on':''));
-if(edit){c.appendChild(F('h3',r,'name'));c.appendChild(F('p',r,'desc','rdesc'));
+if(edit){var lr=E('div',null,'row');if(r.img){var pv=E('img',null,'rlogo');pv.src=VHS.photoUrl(r.img);pv.alt='';lr.appendChild(pv);}
+lr.appendChild(btn(r.img?'📷 Zmień logo':'📷 Dodaj logo',async function(){var id=await pickPhoto(null,true);if(id){r.img=id;render();}}));
+if(r.img)lr.appendChild(btn('Usuń logo',function(){r.img='';render();},'danger'));c.appendChild(lr);
+c.appendChild(F('h3',r,'name'));c.appendChild(F('p',r,'desc','rdesc'));
 r.tracks=r.tracks||[];c.appendChild(E('div','Playlista ('+r.tracks.length+')','nd'));
 r.tracks.forEach(function(t,i){var row=E('div',null,'trk');row.appendChild(E('span',(i+1)+'.'));row.appendChild(F('span',t,'title','tt'));row.appendChild(E('small',t.dur?fmt(t.dur):'brak długości'));
 if(i>0)row.appendChild(btn('↑',function(){r.tracks.splice(i-1,0,r.tracks.splice(i,1)[0]);render();}));
@@ -632,7 +639,7 @@ row.appendChild(btn('✕',function(){r.tracks.splice(i,1);render();},'danger'));
 c.appendChild(btn('＋ Dodaj pliki audio',function(){addTracks(r);},'solid'));
 c.appendChild(E('p','Wgrane pliki zapisują się od razu. Kolejność i usuwanie – po kliknięciu „Zapisz”. Utwory lecą po kolei w pętli, a wszyscy słuchacze słyszą ten sam moment.','nd'));
 g.appendChild(c);return;}
-var top=E('div',null,'rtop');top.appendChild(E('span','📻','ico'));var bd=E('span',null,'badge red');bd.appendChild(E('i'));bd.appendChild(E('span','Na antenie'));top.appendChild(bd);c.appendChild(top);
+var top=E('div',null,'rtop');if(r.img){var lg=E('img',null,'rlogo');lg.src=VHS.photoUrl(r.img);lg.alt=r.name;top.appendChild(lg);}else top.appendChild(E('span','📻','ico'));var bd=E('span',null,'badge red');bd.appendChild(E('i'));bd.appendChild(E('span','Na antenie'));top.appendChild(bd);c.appendChild(top);
 c.appendChild(E('h3',r.name));if(r.desc)c.appendChild(E('p',r.desc,'rdesc'));
 var np=E('div',null,'nowp');np.appendChild(E('small','Teraz leci'));var nt=E('b','—');np.appendChild(nt);var pb=E('div',null,'pb'),pi=E('i');pb.appendChild(pi);np.appendChild(pb);c.appendChild(np);
 var nx=E('div',null,'nxt');c.appendChild(nx);var er=E('div',null,'nxt');er.style.color='#ff8ea3';c.appendChild(er);
@@ -789,7 +796,7 @@ $('reset').onclick=function(){var b=this;if(b.dataset.a!=='1'){b.dataset.a='1';b
 b.dataset.a='';b.textContent='Wyczyść kraj';entries.filter(function(e){return e.country===cur;}).forEach(function(e){db.collection('entries').doc(e.id).delete().catch(fail);db.collection('scores').doc(e.id).delete().catch(function(){});});};
 $('vtog').onclick=function(){var v=cl(saved.vote||{});v[cur]=!v[cur];saved.vote=v;C.vote=cl(v);db.doc('site/content').set(Object.assign(cl(saved),{vote:v})).catch(fail);render();};
 armBtn('vreset','Zeruj głosy',function(){votes.forEach(function(v){var d=Object.assign({},v);delete d.id;delete d[cur];var r=db.doc('votes/'+v.id);(Object.keys(d).length?r.set(d):r.delete()).catch(fail);});});
-function setEdit(v){edit=v;$('tog').style.display=v?'none':'';$('save').style.display=$('cancel').style.display=v?'':'none';msg(v?'Kliknij dowolny napis, aby go edytować':'');render();}
+function setEdit(v){edit=v;document.body.classList.toggle('editing',v);$('tog').style.display=v?'none':'';$('save').style.display=$('cancel').style.display=v?'':'none';msg(v?'Kliknij dowolny napis, aby go edytować':'');render();}
 $('tog').onclick=function(){setEdit(true);};
 $('cancel').onclick=function(){C=cl(saved);restoreRes=null;setEdit(false);};
 $('save').onclick=function(){msg('Zapisuję…');var o=cl(C);o.results=cl(restoreRes?restoreRes.results:(saved.results||{}));o.vote=cl(restoreRes?restoreRes.vote:(saved.vote||{}));
@@ -809,7 +816,7 @@ var sc=j.scores||{};for(var id in sc){if(map[id])await db.doc('scores/'+map[id])
 msg('Kopia wczytana'+(n?' (dodano uczestników: '+n+')':'')+'. Sprawdź i kliknij „Zapisz”, albo „Anuluj”.');});};
 
 function tick(){var n=new Date();function z(x){return (x<10?'0':'')+x;}$('clock').textContent=z(n.getHours())+':'+z(n.getMinutes())+':'+z(n.getSeconds())+' · '+z(n.getDate())+'.'+z(n.getMonth()+1)+'.'+n.getFullYear();}
-var TS=['#ticker b','.rec .rl','header nav a','.hero .btn','.chip','.eyebrow','section h2','section .sub','#tabs .cn','h4','#empty','#rkempty','.screen .badge span','footer .fi p','footer .fi a','.copy'];
+var TS=['#ticker b','.rec .rl','header nav a','.hero .btn','.chip','.eyebrow','section h2','section .sub','#tabs .cn','h4','#empty','#rkempty','.screen .badge span','footer .fi p','footer .fi a','.copy','.h2x','.eyebrow2','.sub2'];
 TS.forEach(function(s,si){document.querySelectorAll(s).forEach(function(el,i){if(el.children.length)return;el.dataset.d=el.textContent;el.dataset.k=si+'_'+i;TE.push(el);
 if(el.tagName==='A')el.addEventListener('click',function(ev){if(edit)ev.preventDefault();});
 el.addEventListener('input',function(){if(edit){C.t=C.t||{};C.t[el.dataset.k]=el.textContent;}});});});
