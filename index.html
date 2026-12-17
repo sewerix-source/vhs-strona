@@ -139,9 +139,12 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:40px 5vw 100px;b
 select{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border-radius:12px;padding:9px 12px;font:inherit;font-size:.9rem;max-width:100%}
 .screen.has img.logo{display:none}.screen .badge{z-index:3;pointer-events:none}
 .editing .rv{opacity:1!important;transform:none!important}
+.k-premiere{background:#ffc83d!important;border-color:#ffc83d!important;color:#1a1a4a!important}.k-premiere i{animation:none!important}
+.k-rerun{background:rgba(20,20,90,.88)!important;border-color:rgba(255,255,255,.65)!important;color:#fff!important}.k-rerun i{display:none}
+.bc .bcb{opacity:0;transition:opacity .3s}.bc .bcb.show,.screen:hover .bc .bcb,.bc .bcb:focus-within{opacity:1}@media(hover:none){.bc .bcb{opacity:.85}}
 .screen .wm{position:absolute;top:14px;right:16px;height:clamp(24px,3.4vw,40px);width:auto;opacity:.6;z-index:6;pointer-events:none;display:none;filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}
 .screen.has .wm{display:block}.screen:fullscreen .wm{height:clamp(40px,5vw,70px);top:26px;right:30px}.screen:-webkit-full-screen .wm{height:clamp(40px,5vw,70px);top:26px;right:30px}
-.bc{position:absolute;inset:0;z-index:2;background:#000}.bc iframe,.bc .ytp{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.bc{position:absolute;inset:0;z-index:2;background:#000;overflow:hidden}.bc iframe,.bc .ytp{position:absolute;left:0;top:-100px;width:100%;height:calc(100% + 190px);border:0;pointer-events:none}
 .bc .bcs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity 1s}.bc .bcs img.on{opacity:1}
 .bc .bcb{position:absolute;right:10px;bottom:10px;z-index:5;display:flex;gap:6px}.bc .bcb button{border:1px solid rgba(255,255,255,.6);background:rgba(5,5,42,.75);color:#fff;border-radius:999px;padding:7px 13px;font:600 .8rem 'Sora',sans-serif;cursor:pointer}.bc .bcb button:hover{background:#fff;color:#14145a}
 .bc .bcn{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;text-align:center;padding:22px;background:rgba(5,5,42,.94);color:#fff;font-size:.9rem}
@@ -225,7 +228,7 @@ body:not(.editing) #program,body:not(.editing) a[href="#program"]{display:none!i
 </div>
 
 <section id="na-zywo" class="rv"><div class="eyebrow">01 · Transmisja</div><h2>Teraz w VHS</h2><p class="sub">Aktualna emisja i najbliższy program.</p>
-<div class="livegrid"><div class="card livel"><div class="screen"><span class="badge red"><i></i><span>Na żywo</span></span><img class="logo" alt=""><img class="wm" alt="VHS"></div><div class="lt" id="live"></div></div>
+<div class="livegrid"><div class="card livel"><div class="screen"><span class="badge red" id="kbadge"><i></i><em id="kb">Na żywo</em></span><img class="logo" alt=""><img class="wm" alt="VHS"></div><div class="lt" id="live"></div></div>
 <aside class="card liver"><div class="in"><h3 class="rh">Ramówka · <span id="rch"></span></h3><div class="rl" id="rlist"></div><a class="btn sm" href="#program" style="text-align:center">Cała ramówka ↓</a></div></aside></div><div id="livetools"></div></section>
 
 <section id="program" class="rv"><div class="eyebrow">02 · Ramówka</div><h2>Program telewizyjny</h2><p class="sub">Program stacji na dziś i kolejne dni.</p><div class="pn">Ta sekcja jest widoczna tylko dla Ciebie w trybie edycji (tu wczytujesz ramówkę z pliku). Widzowie widzą ramówkę obok transmisji.</div>
@@ -483,7 +486,7 @@ var items=[],bad=0;(t.match(/<programme\b[\s\S]*?<\/programme>/g)||[]).forEach(f
 var a=st?xt(st[1]):NaN;if(isNaN(a)||!ti||!dec(ti[1])){bad++;return;}var p=partsIn(a,tz||'Europe/Warsaw'),it={date:p.date,time:p.time,title:dec(ti[1])};var z=sp?xt(sp[1]):NaN;if(!isNaN(z))it.end=partsIn(z,tz||'Europe/Warsaw').time;if(cid)it.channel=ch[cid[1]]||cid[1];if(de&&dec(de[1]))it.desc=dec(de[1]);items.push(it);});return{items:items,bad:bad};}
 function parseJson(t){var j;try{j=JSON.parse(t);}catch(e){return{items:[],bad:0,err:'To nie jest poprawny plik JSON.'};}
 var arr=Array.isArray(j)?j:(j&&j.shows)||(j&&j.content&&j.content.shows);if(!Array.isArray(arr))return{items:[],bad:0,err:'W pliku JSON nie znalazłem listy programów.'};
-var items=[],bad=0;arr.forEach(function(s){var tm=normTime(s&&s.time),ti=s&&String(s.title||'').trim();if(!tm||!ti){bad++;return;}var it={time:tm,title:ti},d=normDate(s.date),en=normTime(s.end);if(d)it.date=d;if(en)it.end=en;if(s.channel)it.channel=String(s.channel);if(s.desc)it.desc=String(s.desc);if(s.yt)it.yt=String(s.yt);items.push(it);});return{items:items,bad:bad};}
+var items=[],bad=0;arr.forEach(function(s){var tm=normTime(s&&s.time),ti=s&&String(s.title||'').trim();if(!tm||!ti){bad++;return;}var it={time:tm,title:ti},d=normDate(s.date),en=normTime(s.end);if(d)it.date=d;if(en)it.end=en;if(s.channel)it.channel=String(s.channel);if(s.desc)it.desc=String(s.desc);if(s.yt)it.yt=String(s.yt);if(s.kind&&/^(live|premiere|rerun)$/.test(String(s.kind)))it.kind=String(s.kind);items.push(it);});return{items:items,bad:bad};}
 function parseSchedule(text,name,tz){text=String(text||'');var n=(name||'').toLowerCase();
 if(/\.xml$/.test(n)||/<tv\b|<programme\b/.test(text.slice(0,4000)))return parseXmltv(text,tz);
 if(/\.json$/.test(n)||/^\s*[\[{]/.test(text))return parseJson(text);return parseCsv(text);}
@@ -527,7 +530,11 @@ if(!window.__ytl){window.__ytl=1;var prev=window.onYouTubeIframeAPIReady;window.
 var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}}
 function killBC(){if(BC.tm){clearInterval(BC.tm);BC.tm=null;}if(BC.yt){try{BC.yt.destroy();}catch(e){}BC.yt=null;}
 if(BC.node){BC.node.remove();BC.node=null;}var sc=document.querySelector('#na-zywo .screen');if(sc)sc.classList.remove('has2');BC.key='';BC.kind='';BC.dur=0;}
+var KL={live:'Na żywo',premiere:'Premiera',rerun:'Powtórka'};
+function kindOf(s){return s&&KL[s.kind]?s.kind:'live';}
+function updKind(){var b=$('kbadge'),e=$('kb');if(!b||!e)return;var s=null;try{s=liveNow(C.liveChannel||'VHS Libia',true).cur;}catch(x){}var k=kindOf(s);b.className='badge red k-'+k;e.textContent=KL[k];}
 function bcSync(){
+updKind();
 if(edit){if(BC.key){killBC();PK='';setupPlayer();}return;}
 var LN=liveNow(C.liveChannel||'VHS Libia',true),s=LN.cur,sc=document.querySelector('#na-zywo .screen');if(!sc)return;
 if(!hasContent(s)){if(BC.key){killBC();PK='';setupPlayer();}return;}
@@ -535,8 +542,8 @@ var k=progKey(s);if(BC.key===k)return;
 killBC();killPlayer();BC.key=k;sc.classList.add('has');
 var box=E('div',null,'bc');BC.node=box;sc.appendChild(box);
 var er=E('div',null,'bcn');box.appendChild(er);function bad(x){er.textContent=x;er.style.display='flex';}
-var bt=E('div',null,'bcb');
-var fsb=E('button','⛶ Pełny ekran');fsb.onclick=function(){var el=sc;if(document.fullscreenElement){document.exitFullscreen();}else if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();};
+var bt=E('div',null,'bcb show');setTimeout(function(){bt.classList.remove('show');},6000);
+var fsb=E('button','⛶');fsb.title='Pełny ekran';fsb.onclick=function(){var el=sc;if(document.fullscreenElement){document.exitFullscreen();}else if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();};
 var id=ytId(s.yt);
 if(id){BC.kind='yt';var holder=E('div');box.insertBefore(holder,er);var mu=E('button','🔊 Włącz dźwięk');bt.appendChild(mu);bt.appendChild(fsb);box.appendChild(bt);
 function cur(){var L2=liveNow(C.liveChannel||'VHS Libia',true);return L2.cur&&progKey(L2.cur)===k?L2.el:null;}
@@ -557,7 +564,7 @@ var pre=new Image();pre.src=VHS.photoUrl(imgs[(idx+1)%imgs.length]);}
 show();BC.tm=setInterval(show,1000);}}
 function renderLive(){
 var lv=$('live');lv.textContent='';var L=C.live,cs=chans(),cn=cs[selCh],LN=liveNow(C.liveChannel||'VHS Libia',true),auto=!edit&&L.auto!==false&&LN.cur,b=E('span',null,'badge');
-if(auto){b.appendChild(E('span','Teraz · '+LN.cur.time));lv.appendChild(b);lv.appendChild(E('h3',LN.cur.title));if(LN.cur.desc)lv.appendChild(E('p',LN.cur.desc));}
+if(auto){b.appendChild(E('span',(kindOf(LN.cur)==='live'?'Teraz':KL[kindOf(LN.cur)])+' · '+LN.cur.time));lv.appendChild(b);lv.appendChild(E('h3',LN.cur.title));if(LN.cur.desc)lv.appendChild(E('p',LN.cur.desc));}
 else{b.appendChild(F('span',L,'time'));lv.appendChild(b);lv.appendChild(F('h3',L,'title'));lv.appendChild(F('p',L,'desc'));}
 if(edit)lv.appendChild(E('p','Gdy ramówka jest wypełniona, ten blok sam pokazuje bieżący program. Pola powyżej to tekst zapasowy.','nd'));
 if(!edit&&LN.nx){var d=E('div',null,'sch');d.appendChild(document.createTextNode('Następnie '+(LN.nx.date&&LN.nx.date!==LN.N.date?dlabel(LN.nx.date,LN.N)+' ':'')+LN.nx.time+' '));d.appendChild(E('b',LN.nx.title));lv.appendChild(d);}
@@ -619,7 +626,9 @@ c.appendChild(edit?F('div',s,'time','tm'):E('div',s.time+(s.end?' – '+s.end:''
 if(edit){c.appendChild(E('div','Godzina do (opcjonalnie)','nd'));c.appendChild(F('div',s,'end','nd'));}
 var bd=E('span',null,'badge'+(now?' red':''));if(now)bd.appendChild(E('span','Teraz · '));bd.appendChild(edit?F('span',s,'channel'):E('span',s.channel||''));
 if(edit||s.channel||now)c.appendChild(bd);
+if(!edit&&s.kind&&KL[s.kind]&&s.kind!=='live')c.appendChild(E('span',s.kind==='premiere'?'⭐ Premiera':'↻ Powtórka','badge'));
 c.appendChild(F('h3',s,'title'));c.appendChild(F('p',s,'desc'));
+if(edit){var ks=document.createElement('select');[['live','🔴 Na żywo'],['premiere','⭐ Premiera'],['rerun','↻ Powtórka']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];ks.appendChild(op);});ks.value=KL[s.kind]?s.kind:'live';ks.style.cssText='margin:8px 0 0;background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:.9rem;color-scheme:dark';ks.onchange=function(){s.kind=ks.value;};c.appendChild(ks);}
 if(edit&&!PGO.has(s)){var sm=E('div',null,'row');sm.style.alignItems='center';sm.style.margin='8px 0 0';var inf=(ytId(s.yt)?'▶ YouTube ✓':(s.imgs&&s.imgs.length?'🖼 '+s.imgs.length+' zdj.':'brak filmu/zdjęć'));
 sm.appendChild(btn('📺 Film / zdjęcia',function(){PGO.add(s);renderShows();}));sm.appendChild(E('span',inf,'nd'));c.appendChild(sm);}
 if(edit&&PGO.has(s)){var pg=E('div',null,'pgm');pg.appendChild(E('div','📺 Co ma lecieć w tym programie','at'));pg.appendChild(btn('▲ Zwiń',function(){PGO.delete(s);renderShows();}));
@@ -674,7 +683,7 @@ var list=C.shows.filter(function(s){return norm(s.channel)===norm(ch)&&mins(s)<9
 if(!list.length){rl.appendChild(E('div','Brak programów na dziś.','empty'));return;}
 var nowEl=null;
 list.forEach(function(s){var isNow=LN.cur===s,r=E('div',null,'ri'+(isNow?' now':(mins(s)<=N.min?' past':'')));r.appendChild(E('div',s.time,'rt'));
-var d=E('div');var bb=E('b',s.title);if(hasContent(s))bb.appendChild(E('span',s.yt?'▶ YT':'🖼','tag'));d.appendChild(bb);if(s.desc)d.appendChild(E('small',s.desc));r.appendChild(d);rl.appendChild(r);if(isNow)nowEl=r;});
+var d=E('div');var bb=E('b',s.title);if(s.kind&&KL[s.kind]&&s.kind!=='live')bb.appendChild(E('span',s.kind==='premiere'?'⭐ Premiera':'↻ Powtórka','tag'));if(hasContent(s))bb.appendChild(E('span',s.yt?'▶ YT':'🖼','tag'));d.appendChild(bb);if(s.desc)d.appendChild(E('small',s.desc));r.appendChild(d);rl.appendChild(r);if(isNow)nowEl=r;});
 if(nowEl)rl.scrollTop=Math.max(0,nowEl.offsetTop-rl.offsetTop-8);}
 function saveNow(){var o=cl(C);o.results=cl(restoreRes?restoreRes.results:(saved.results||{}));o.vote=cl(restoreRes?restoreRes.vote:(saved.vote||{}));msg('Zapisuję…');
 return db.doc('site/content').set(o).then(function(){saved=cl(o);msg('Zapisano ✓');setTimeout(msg,2500);}).catch(function(){msg('Nie udało się zapisać');});}
